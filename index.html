@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Pehansi! ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient floating background sparkles -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <!-- Full-screen celebration confetti canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sound toggle -->
+  <button id="sound-toggle" class="sound-btn" aria-label="Toggle sound effects" title="Toggle sound">
+    🔊
+  </button>
+
+  <main class="app-shell">
+    <!-- SCREEN 1: INTRO -->
+    <section id="screen-intro" class="screen active" aria-labelledby="intro-title">
+      <div class="card intro-card">
+        <div class="badge-pill">✨ Special Delivery ✨</div>
+        <div class="hero-emoji" aria-hidden="true">🎁</div>
+        <h1 id="intro-title">Hey <span class="recipient-name">Pehansi</span>!</h1>
+        <p class="subtitle">
+          Someone put together a little birthday surprise just for you.
+          Catch <strong>15 points</strong> of birthday magic to unlock it!
+        </p>
+
+        <div class="how-to-play">
+          <div class="legend-item"><span>🌟</span> Star <em>+1</em></div>
+          <div class="legend-item"><span>🎈</span> Balloon <em>+1</em></div>
+          <div class="legend-item"><span>🧁</span> Cupcake <em>+2</em></div>
+          <div class="legend-item"><span>🎁</span> Gift <em>+3</em></div>
+          <div class="legend-item"><span>🌧️</span> Raincloud <em>-1</em></div>
+        </div>
+
+        <p class="controls-hint">Move with your mouse, finger, or ⬅️ ➡️ arrow keys</p>
+
+        <button id="start-game-btn" class="primary-btn">
+          Play to Unlock Surprise ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: MINI-GAME -->
+    <section id="screen-game" class="screen" aria-label="Birthday Catcher Game">
+      <div class="game-hud">
+        <div class="hud-pill">
+          <span class="hud-label">Magic</span>
+          <strong id="score-display">0 / 15</strong>
+        </div>
+        <div class="progress-track" aria-label="Progress toward unlocking surprise">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">Combo</span>
+          <strong id="combo-display">x1</strong>
+        </div>
+      </div>
+
+      <div class="game-stage-wrap">
+        <canvas id="game-canvas"></canvas>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: CAKE & CANDLES -->
+    <section id="screen-cake" class="screen" aria-labelledby="cake-title">
+      <div class="card cake-card">
+        <div class="badge-pill">🎉 Surprise Unlocked! 🎉</div>
+        <h2 id="cake-title">Make a Birthday Wish!</h2>
+        <p class="subtitle">Close your eyes, make a wish, and tap the cake to blow out the candles.</p>
+
+        <button id="cake-btn" class="cake-stage" aria-label="Blow out the birthday candles">
+          <div class="candles">
+            <div class="candle">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+            </div>
+            <div class="candle">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+            </div>
+            <div class="candle">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+            </div>
+          </div>
+          <div class="cake-top-frosting"></div>
+          <div class="cake-layer cake-layer-top"></div>
+          <div class="cake-layer cake-layer-bottom"></div>
+          <div class="cake-plate"></div>
+        </button>
+
+        <button id="blow-candles-btn" class="primary-btn">
+          Blow Out Candles 🎂
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: FINAL SURPRISE WISH -->
+    <section id="screen-wish" class="screen" aria-labelledby="wish-heading">
+      <div class="card wish-card">
+        <div class="wish-sparkles" aria-hidden="true">✨ 💖 🎂 💖 ✨</div>
+        <h2 id="wish-heading" class="script-title">
+          Happy Birthday, <span class="recipient-name">Pehansi</span>!
+        </h2>
+
+        <div class="wish-letter">
+          <p id="wish-message-p1"></p>
+          <p id="wish-message-p2"></p>
+          <p class="wish-signature">With all my love, <strong id="sender-name"></strong></p>
+        </div>
+
+        <div class="highlights-grid" id="highlights-grid" aria-label="Birthday wishes">
+          <!-- Populated from script.js CONFIG -->
+        </div>
+
+        <div class="wish-actions">
+          <button id="confetti-btn" class="secondary-btn">More Confetti 🎊</button>
+          <button id="replay-btn" class="primary-btn">Play Again 🎮</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
